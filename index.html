@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClickEntregas | Solicitar Entrega</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Click<span class="highlight">Entregas</span></h1>
+            <p>Solicite seu motoboy rapidamente</p>
+        </header>
+
+        <main>
+            <form id="delivery-form">
+                
+                <!-- SESSÃO: RETIRADA -->
+                <fieldset id="fieldset-retirada">
+                    <legend>RETIRADA</legend>
+                    
+                    <div class="input-group">
+                        <label for="cidade">Cidade</label>
+                        <select id="cidade" required>
+                            <option value="" disabled selected>Selecione a cidade...</option>
+                            <option value="São Lourenço">São Lourenço</option>
+                            <option value="Carmo de Minas">Carmo de Minas</option>
+                            <option value="Soledade de Minas">Soledade de Minas</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="serviço">Tipo de Serviço</label>
+                        <select id="serviço" required>
+                            <option value="" disabled selected>Selecione o serviço...</option>
+                            <option value="Delivery">Delivery</option>
+                            <option value="Coleta e Entrega">Coleta e Entrega</option>
+                            <option value="Serviço Pessoal">Serviço Pessoal</option>
+                        </select>
+                    </div>
+
+                    <!-- Campos Dinâmicos: RETIRADA - DELIVERY -->
+                    <div id="ret-grupo-delivery" class="dynamic-group d-none">
+                        <div class="input-group">
+                            <label for="del-loja">Nome da Loja</label>
+                            <input type="text" id="del-loja" placeholder="Ex: Hamburgueria Central">
+                        </div>
+                        <div class="input-group">
+                            <label for="del-coleta">Endereço de Coleta</label>
+                            <input type="text" id="del-coleta" placeholder="Rua, Número...">
+                        </div>
+                    </div>
+
+                    <!-- Campos Dinâmicos: RETIRADA - COLETA E ENTREGA -->
+                    <div id="ret-grupo-coleta" class="dynamic-group d-none">
+                        <div class="input-group">
+                            <label for="col-cliente">Nome do Cliente</label>
+                            <input type="text" id="col-cliente" placeholder="Nome de quem solicita">
+                        </div>
+                        <div class="input-group">
+                            <label for="col-coleta">Endereço de Coleta</label>
+                            <input type="text" id="col-coleta" placeholder="Rua, Número...">
+                        </div>
+                    </div>
+
+                    <!-- Campos Dinâmicos: RETIRADA - SERVIÇO PESSOAL -->
+                    <div id="ret-grupo-pessoal" class="dynamic-group d-none">
+                        <div class="input-group">
+                            <label for="pes-cliente">Nome do Cliente</label>
+                            <input type="text" id="pes-cliente" placeholder="Nome de quem solicita">
+                        </div>
+                        <div class="input-group">
+                            <label for="pes-coleta">Endereço de Coleta</label>
+                            <input type="text" id="pes-coleta" placeholder="Rua, Número...">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- SESSÃO: ENTREGA (Inicia Oculta) -->
+                <fieldset id="fieldset-entrega" class="d-none">
+                    <legend>ENTREGA</legend>
+
+                    <!-- Campos Dinâmicos: ENTREGA - DELIVERY -->
+                    <div id="ent-grupo-delivery" class="dynamic-group d-none">
+                        <div class="input-group">
+                            <label for="del-cliente">Nome do Cliente</label>
+                            <input type="text" id="del-cliente" placeholder="Nome de quem vai receber">
+                        </div>
+                        <div class="input-group">
+                            <label for="del-bairro">Bairro</label>
+                            <input type="text" id="del-bairro" placeholder="Ex: Centro">
+                        </div>
+                        <div class="input-group">
+                            <label for="del-rua">Endereço</label>
+                            <input type="text" id="del-rua" placeholder="Rua, Número...">
+                        </div>
+                        <div class="input-group">
+                            <label for="del-ref">Referência (Opcional)</label>
+                            <input type="text" id="del-ref" placeholder="Próximo a...">
+                        </div>
+                    </div>
+
+                    <!-- Campos Dinâmicos: ENTREGA - COLETA E ENTREGA -->
+                    <div id="ent-grupo-coleta" class="dynamic-group d-none">
+                        <div class="input-group">
+                            <label for="col-entrega">Endereço de Entrega</label>
+                            <input type="text" id="col-entrega" placeholder="Rua, Número...">
+                        </div>
+                        <div class="input-group">
+                            <label for="col-obs">Observações</label>
+                            <input type="text" id="col-obs" placeholder="Instruções adicionais...">
+                        </div>
+                    </div>
+
+                    <!-- Campos Dinâmicos: ENTREGA - SERVIÇO PESSOAL -->
+                    <div id="ent-grupo-pessoal" class="dynamic-group d-none">
+                        <div class="input-group">
+                            <label for="pes-entrega">Endereço de Entrega</label>
+                            <input type="text" id="pes-entrega" placeholder="Rua, Número...">
+                        </div>
+                        <div class="input-group">
+                            <label for="pes-obs">Observações</label>
+                            <input type="text" id="pes-obs" placeholder="Tipo de serviço: Cartório, banco, documentos...">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Botão de envio (Inicia Oculto) -->
+                <button type="submit" id="btn-submit" class="d-none">Solicitar Entrega 📦</button>
+            </form>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
